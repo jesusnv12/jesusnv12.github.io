@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Amor</title>
+<link rel="stylesheet" href="carta.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg, #00ddff, #0091ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    text-align:center;
+    position:relative;
+}
+
+/* SOBRE */
+.sobre{
+    width:300px;
+    height:200px;
+    background:#005ef5; /* 🔥 cambié color bug */
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.5s;
+    z-index:2; /* 🔥 IMPORTANTE */
+}
+
+.sobre:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:100px solid #0041aa;
+}
+
+.texto-sobre{
+    position:absolute;
+    top:70px;
+    width:100%;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* CORAZONES EN SOBRE */
+.corazones{
+    position:absolute;
+    top:10px;
+    width:100%;
+    font-size:18px;
+    animation:latido 1s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* CARTA */
+.carta{
+    width:280px;
+    background:white;
+    padding:20px;
+    margin-top:-120px; /* 🔥 MENOS NEGATIVO */
+    border-radius:10px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transform:scale(0);
+    transition:0.5s;
+    position:relative;
+    z-index:1;
+}
+
+/* FOTO */
+.foto{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* ABIERTO */
+.abierto .carta{
+    transform:scale(1);
+    margin-top:20px;
+}
+
+/* CORAZONES FLOTANTES */
+.corazon{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-800px) scale(1.5);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor" onclick="abrirCarta()">
+    
+    <div class="sobre">
+        <div class="corazones">❤️ ❤️ ❤️ ❤️ ❤️</div>
+        <div class="texto-sobre">Feliz cumpleaños amor</div>
+    </div>
+
+    <div class="carta">
+        <img src="foto.jpg" class="foto">
+        <h2>Para ti ❤️</h2>
+        <p>
+          Feliz cumpleaños mi amor 💖<br><br>
+
+Quiero que sepas que te amo mucho y no sabes cuanto  me encanta tú sonrisa tan hermosa que ilumina mis días,  
+tus ojos que me enamoran cada vez que te veo,  
+tus gestos tan lindos que haces  
+y sobre todo tu forma de ser 💕<br><br>
+
+Espero que te gusten las flores al ratito que te las den, las pedi con todo mi corazón para ti mi amor 💖✨<br><br>
+
+Te amo con todo mi corazón ❤️
+        </p>
+    </div>
+
+</div>
+
+<!-- MUSICA -->
+<audio id="musica" loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let abierto = false;
+
+function abrirCarta(){
+    let contenedor = document.querySelector(".contenedor");
+    contenedor.classList.toggle("abierto");
+
+    let musica = document.getElementById("musica");
+
+    if(!abierto){
+        musica.play();
+        crearCorazones();
+        abierto = true;
+    }
+}
+
+function crearCorazones(){
+    setInterval(()=>{
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = (Math.random()*3+2) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>{
+            corazon.remove();
+        },5000);
+
+    },300);
+}
+</script>
+
+</body>
+</html>
